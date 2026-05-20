@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AetherBeat - An interactive synthesized drum machine and inspiring practice companion. Generate fresh Euclidean rhythms, train with tempo ramps, build perfect time with the beat-dropper mute trainer, and shape custom tones.">
+    <title>AetherBeat | Inspiring Practice Drum Machine & Groove Companion</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Pulse Canvas for Visual Metronome -->
+    <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- HEADER / NAVIGATION -->
+        <header class="app-header glass-card">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>AETHER<span>BEAT</span></h1>
+                    <p class="subtitle">Practice Drum Companion</p>
+                </div>
+            </div>
+
+            <!-- LED HUD DISPLAY -->
+            <div class="hud-display">
+                <div class="hud-item bpm-hud">
+                    <span class="hud-label">TEMPO</span>
+                    <span id="hud-bpm-val" class="hud-value">120</span>
+                    <span class="hud-unit">BPM</span>
+                </div>
+                <div class="hud-item position-hud">
+                    <span class="hud-label">BAR:BEAT</span>
+                    <span id="hud-bar-val" class="hud-value">01:01</span>
+                </div>
+                <div class="hud-item status-hud">
+                    <span class="hud-label">STATUS</span>
+                    <span id="hud-status-val" class="hud-value status-ready">READY</span>
+                </div>
+            </div>
+
+            <!-- QUICK CONTROLS -->
+            <div class="header-controls">
+                <button id="play-btn" class="btn btn-primary" title="Start Sequencer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span>PLAY</span>
+                </button>
+                <button id="stop-btn" class="btn btn-secondary" title="Stop Sequencer" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    </svg>
+                    <span>STOP</span>
+                </button>
+                <button id="tap-btn" class="btn btn-outline" title="Tap Tempo">
+                    <span>TAP</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- LEFT PANEL: TRAINERS & PRESETS -->
+            <aside class="sidebar-panel">
+                <!-- DRUM PRESET SOUNDS -->
+                <section class="glass-card panel-section" aria-labelledby="sound-preset-heading">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="21" x2="4" y2="14"></line>
+                                <line x1="4" y1="10" x2="4" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12" y2="3"></line>
+                                <line x1="20" y1="21" x2="20" y2="16"></line>
+                                <line x1="20" y1="12" x2="20" y2="3"></line>
+                                <line x1="1" y1="14" x2="7" y2="14"></line>
+                                <line x1="9" y1="8" x2="15" y2="8"></line>
+                                <line x1="17" y1="16" x2="23" y2="16"></line>
+                            </svg>
+                        </div>
+                        <h2 id="sound-preset-heading">DRUM PRESET SOUNDS</h2>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="sound-kit-select" class="group-label">SELECT SOUND KIT / PRESET</label>
+                        <select id="sound-kit-select" class="form-select">
+                            <option value="808-classic" selected>Vintage Synth 808</option>
+                            <option value="acoustic-studio">Acoustic Studio Session</option>
+                            <option value="synthwave-retro">Neo-Retro Synthwave</option>
+                            <option value="latin-afro">Organic Afro-Latin Percussion</option>
+                            <option value="cyberpunk-dist">Industrial Cyberpunk</option>
+                            <option value="lofi-dusty">Lo-Fi Dusty Pocket</option>
+                            <option value="glitch-idm">Experimental Glitch & IDM</option>
+                            <option value="house-techno">Deep House & Techno</option>
+                            <option value="ambient-scifi">Sci-Fi Space Ambient</option>
+                            <option value="dnb-jungle">Drum & Bass / Jungle</option>
+                            <option value="future-trap">Future Bass & Trap</option>
+                        </select>
+                    </div>
+
+                    <div class="sound-kit-info-card">
+                        <h4 id="sound-kit-desc-name">Vintage Synth 808</h4>
+                        <p id="sound-kit-desc-text">Classic deep-sub kick, crispy high snare wires, classic triple handburst clap, and metallic TR-808 detuned hi-hats.</p>
+                    </div>
+                </section>
+
+                <!-- PRESETS & GENERATION CORE -->
+                <section class="glass-card panel-section" aria-labelledby="preset-heading">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h2 id="preset-heading">BEAT GENERATORS & PRESETS</h2>
+                    </div>
+
+                    <!-- Preset Selector -->
+                    <div class="control-group">
+                        <label for="preset-select" class="group-label">PRESET GENRES</label>
+                        <select id="preset-select" class="form-select">
+                            <option value="pop-rock">Classic Pop/Rock Backbeat</option>
+                            <option value="hip-hop">Boom-Bap Hip Hop</option>
+                            <option value="techno">Four-on-the-Floor Techno</option>
+                            <option value="afrobeats">Syncopated Afrobeats</option>
+                            <option value="funk">pocket Funk & Ghost Snares</option>
+                            <option value="polyrhythm">Polyrhythmic Sync (5 against 4)</option>
+                            <option value="empty">Clear Grid (Empty)</option>
+                        </select>
+                    </div>
+
+                    <!-- Heuristic Fresh Beat Generator -->
+                    <div class="generator-box">
+                        <h3>Heuristic Beat Generator</h3>
+                        <p class="generator-desc">Create custom structured grooves dynamically.</p>
+                        
+                        <div class="generator-controls">
+                            <div class="control-group-row">
+                                <div class="control-subgroup">
+                                    <label for="gen-mood">Style Mood</label>
+                                    <select id="gen-mood" class="form-select select-sm">
+                                        <option value="driving">Driving / Steady</option>
+                                        <option value="laidback">Laidback / Lazy</option>
+                                        <option value="syncopated">highly Syncopated</option>
+                                        <option value="chaos">Experimental / Chaotic</option>
+                                    </select>
+                                </div>
+                                <div class="control-subgroup">
+                                    <label for="gen-density">Density</label>
+                                    <select id="gen-density" class="form-select select-sm">
+                                        <option value="sparse">Sparse / Minimal</option>
+                                        <option value="medium" selected>Standard / Medium</option>
+                                        <option value="dense">Heavy / Busy</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button id="generate-btn" class="btn btn-secondary btn-full btn-glow">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                                </svg>
+                                <span>GENERATE FRESH BEAT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mutation Controls -->
+                    <div class="generator-box">
+                        <h3>Beat Mutator</h3>
+                        <p class="generator-desc">Inject micro-variations into your pattern to keep practicing exciting.</p>
+                        <div class="slider-val-box">
+                            <label for="mutate-factor">Mutation Amount</label>
+                            <span id="mutate-factor-val">15%</span>
+                        </div>
+                        <input type="range" id="mutate-factor" min="5" max="50" value="15" class="range-slider">
+                        
+                        <button id="mutate-btn" class="btn btn-outline btn-full">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5s1 4.24 2.5 5.5"></path>
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 15c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"></path>
+                            </svg>
+                            <span>MUTATE ACTIVE BEAT</span>
+                        </button>
+                    </div>
+
+                    <!-- Mathematical Euclidean Generator -->
+                    <div class="generator-box">
+                        <h3>Euclidean Rhythm Distributor</h3>
+                        <p class="generator-desc">Distribute beats mathematically across steps for polyrhythmic patterns.</p>
+                        <div class="generator-controls">
+                            <div class="control-group">
+                                <label for="euclid-track">Target Sound</label>
+                                <select id="euclid-track" class="form-select select-sm">
+                                    <option value="kick">Kick Drum</option>
+                                    <option value="snare">Snare Drum</option>
+                                    <option value="hatClosed">Closed Hi-Hat</option>
+                                    <option value="hatOpen">Open Hi-Hat</option>
+                                    <option value="clap">Hand Clap</option>
+                                    <option value="perc">Percussion</option>
+                                </select>
+                            </div>
+                            <div class="control-group-row">
+                                <div class="control-subgroup">
+                                    <div class="slider-val-box">
+                                        <label for="euclid-pulses">Beats (Pulses)</label>
+                                        <span id="euclid-pulses-val">5</span>
+                                    </div>
+                                    <input type="range" id="euclid-pulses" min="1" max="16" value="5" class="range-slider">
+                                </div>
+                                <div class="control-subgroup">
+                                    <div class="slider-val-box">
+                                        <label for="euclid-steps">Steps</label>
+                                        <span id="euclid-steps-val">16</span>
+                                    </div>
+                                    <input type="range" id="euclid-steps" min="4" max="16" value="16" class="range-slider">
+                                </div>
+                            </div>
+                            <button id="euclidean-btn" class="btn btn-outline btn-full">
+                                <span>DISTRIBUTE MATHEMATICALLY</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT PANEL: SEQUENCER GRID & SYNTH SHAPERS -->
+            <section class="sequencer-panel glass-card" aria-label="Step Sequencer Console">
+                <!-- MASTER SEQUENCER CONTROLS -->
+                <div class="sequencer-header">
+                    <div class="slider-control-group bpm-slider-group">
+                        <label for="bpm-slider">TEMPO (BPM)</label>
+                        <div class="slider-input-wrapper">
+                            <input type="range" id="bpm-slider" min="40" max="240" value="120" class="range-slider">
+                            <input type="number" id="bpm-input" min="40" max="240" value="120" class="num-input" aria-label="Tempo BPM value">
+                        </div>
+                    </div>
+
+                    <div class="slider-control-group swing-slider-group">
+                        <div class="slider-val-box">
+                            <label for="swing-slider">SWING / GROOVE</label>
+                            <div class="swing-meta-controls">
+                                <select id="swing-grid" class="select-mini" aria-label="Swing Grid Type">
+                                    <option value="16th" selected>16th</option>
+                                    <option value="8th">8th</option>
+                                </select>
+                                <span id="swing-slider-val">0%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="swing-slider" min="0" max="100" value="0" class="range-slider">
+                    </div>
+
+                    <div class="sequencer-action-bar">
+                        <button id="clear-btn" class="btn btn-sm btn-outline" title="Clear Grid">
+                            <span>CLEAR ALL</span>
+                        </button>
+                        <button id="random-btn" class="btn btn-sm btn-outline" title="Randomize Matrix">
+                            <span>RANDOMIZE</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BEAT SEQUENCE GRID -->
+                <div class="sequencer-tracks-container" id="sequencer-grid">
+                    <!-- Headings for columns to assist in alignment and visual structure -->
+                    <div class="grid-time-marker-row">
+                        <div class="spacer-col"></div>
+                        <div class="markers-col">
+                            <span class="marker active-marker">1</span>
+                            <span class="marker">2</span>
+                            <span class="marker">3</span>
+                            <span class="marker">4</span>
+                            <span class="marker">5</span>
+                            <span class="marker">6</span>
+                            <span class="marker">7</span>
+                            <span class="marker">8</span>
+                            <span class="marker">9</span>
+                            <span class="marker">10</span>
+                            <span class="marker">11</span>
+                            <span class="marker">12</span>
+                            <span class="marker">13</span>
+                            <span class="marker">14</span>
+                            <span class="marker">15</span>
+                            <span class="marker">16</span>
+                        </div>
+                    </div>
+
+                    <!-- Javascript will build the tracks dynamically here, 
+                         but we'll sketch out the initial HTML structure for semantic clarity.
+                         Each row contains: Track Labels (Name, M, S), Parameter Knobs, 16 Grid Pads. -->
+                    
+                    <div id="tracks-wrapper">
+                        <!-- Tracks are injected dynamically in app.js for flexibility and state-linking -->
+                    </div>
+                </div>
+
+                <!-- VISUAL HELPERS & PRACTICE LEGEND -->
+                <div class="sequencer-footer">
+                    <div class="velocity-legend">
+                        <span class="legend-title">Step States (Click to cycle):</span>
+                        <div class="legend-item">
+                            <span class="legend-box state-off"></span>
+                            <span>Off</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box state-ghost"></span>
+                            <span>Ghost Note (Soft / 0.5x Vol)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box state-normal"></span>
+                            <span>Standard Note (Medium / 1.0x Vol)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box state-accent"></span>
+                            <span>Accent Note (Loud / 1.5x Vol)</span>
+                        </div>
+                    </div>
+                    <div class="practice-tip">
+                        <strong>PRO SOUND DESIGN TIP:</strong> Select a Sound Preset to load pre-configured parameters, then click and drag vertically on any rotary knob (Pitch, Decay, Tone) to fine-tune the drums and create your own signature kit!
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AetherBeat Drum Companion &copy; 2026. Crafted using high-fidelity Web Audio API Synthesis. Built for pure groove calibration.</p>
+        </footer>
+    </div>
+
+    <!-- MAIN APPLICATION SCRIPT -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
